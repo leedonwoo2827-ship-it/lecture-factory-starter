@@ -1,0 +1,11 @@
+# 공장이 부르는 앱(에이전트) — 예시. 자기 앱 폴더와 저장소로 바꾸세요.
+[app.factory]
+name = "○○ 공장"
+folder = "C:/work/my-factory"
+github = ""
+
+[app.app1]
+name = "예시 앱 1 — 영상 만들기"
+folder = "C:/work/app1"
+github = ""
+rooms = ["intake", "planning", "record", "writing", "editing", "books"]

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>강의 공장</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo"></span>강의 공장</div>
+  <nav id="tabs">
+    <button data-tab="factory" class="on">공장</button>
+    <button data-tab="247">24/7</button>
+    <button data-tab="ledger">과정 대장</button>
+    <button data-tab="findings">볼 곳 목록 <span id="findCount" class="cnt"></span></button>
+    <button data-tab="doc:공장소개">공장 소개</button>
+    <button data-tab="research">시장조사</button>
+    <button data-tab="docs">문서</button>
+  </nav>
+  <div class="hdr-right">
+    <span class="ro-badge readonly-only">◉ 보기 전용</span>
+    <span id="clock" class="clock"></span>
+  </div>
+</header>
+
+<main>
+  <section id="tab-factory" class="tab on">
+    <div class="stage">
+      <canvas id="office"></canvas>
+      <div class="now-float"><b>지금</b><span class="nowText"></span></div>
+      <div class="tr-chips"><div class="live"><i></i>LIVE 24/7 <span id="uptime"></span></div><div id="sigChip" class="sig ok"></div><div id="zoomChip" class="zoom-chip"></div></div>
+      <div id="capChip" class="cap-chip"></div>
+      <div class="mini"><div class="mini-t">전체 지도</div><canvas id="mini" width="300" height="180"></canvas></div>
+      <div id="hover" class="hover"></div>
+    </div>
+    <div class="legend">
+      <span class="lg main">본공장</span><span class="lg shared">공용</span><span class="lg lab">연구소</span>
+      <span class="gap"></span>
+      <span class="dot work">일하는 중</span><span class="dot ask">승인 요청</span><span class="dot bad">실패</span><span class="dot ok">끝</span>
+      <span class="lg-r">모자 색 = 소속 · 새 실은 마지막 실 다음 자리에, 고리가 차면 바깥 층으로 · 휠 = 확대, 더블클릭 = 전체</span>
+    </div>
+    <div class="logbox"><h3>사건 기록</h3><div id="log" class="log"></div></div>
+
+    <aside class="side">
+      <div class="now-card"><b>지금</b><span class="nowText">불러오는 중…</span></div>
+      <div id="controls" class="controls local-only">
+        <select id="courseSel"></select>
+        <button id="runBtn" class="primary">dry-run 시작</button>
+        <button id="stopBtn">멈춤</button>
+      </div>
+      <div class="chat-card">
+        <div class="chat-head">
+          <canvas id="avatar" width="32" height="32"></canvas>
+          <div class="ttl"><h3>공장장과 대화</h3><div id="apprSub" class="sub"></div></div>
+          <button id="foldBtn" class="fold">접기 ▸</button>
+        </div>
+        <div id="chatLog" class="chatlog"></div>
+        <form id="chatForm" class="local-only">
+          <textarea id="chatIn" rows="1" placeholder="공장장에게 말하기…"></textarea>
+          <button class="primary">보내기</button>
+        </form>
+        <div class="ro-note readonly-only">보기 전용 화면이라 말을 걸 수 없어요</div>
+      </div>
+    </aside>
+    <aside class="side-fold">
+      <button id="unfoldBtn" class="unfold">◀</button>
+      <div class="vert">대화</div>
+      <div id="foldCount" class="fold-count"></div>
+      <div class="vert sub">결재</div>
+    </aside>
+  </section>
+
+  <section id="tab-247" class="tab">
+    <div class="show">
+      <div class="show-h"><h2>24/7 — 쉬지 않는 강의 공장</h2><span class="sub">사람은 지상에서 일하고, 보관은 아래로 끝없이. 그림은 실시간으로 움직입니다.</span></div>
+      <div class="deep-wrap"><canvas id="deep"></canvas></div>
+      <h3>장면</h3>
+      <div id="gallery" class="gallery"></div>
+    </div>
+  </section>
+
+  <section id="tab-ledger" class="tab"><div id="ledger" class="doc"></div></section>
+  <section id="tab-findings" class="tab"><div id="findings" class="doc"></div></section>
+  <section id="tab-research" class="tab"><div id="research" class="doc"></div></section>
+  <section id="tab-docs" class="tab"><div id="docs" class="doc"></div></section>
+  <section id="tab-doc" class="tab"><div id="docView" class="doc"></div></section>
+</main>
+
+<script src="/static/md.js"></script>
+<script src="/static/sprites.js"></script>
+<script src="/static/office.js"></script>
+<script src="/static/deep.js"></script>
+<script src="/static/app.js"></script>
+</body>
+</html>

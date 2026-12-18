@@ -1,0 +1,78 @@
+# 과정 종류별 실 순서(경로).
+# 실(station)마다: room · worker · action(commands.toml) · locks · gate(사람 결재) · needs(창고가 정한 일감 태그)
+#   needs 가 비면 늘 들름. needs 가 있으면 창고 재고 조사 결과에 그 태그가 있을 때만 들름(없으면 건너뜀).
+#   dur = dry-run 에서 걸리는 초(속도 배율로 나눔) · steps = 말풍선에 차례로 뜨는 일
+# 일감 태그: record(녹화 다시) · write(원고 다시) · summary(요약반) · voice(음성 다시) · edit(편집 다시) · book(책 다시)
+
+[routes.written]
+name = "필기형"
+note = "필기 원고 앱(필기, 15회) → 해설북/필기"
+stations = [
+  { room = "intake",    worker = "intake",     action = "intake.book",      dur = 6,  steps = ["책 폴더 받기", "회차 수 확인(15회)", "과정 대장 한 줄"] },
+  { room = "warehouse", worker = "keeper",     action = "warehouse.scan",   dur = 8,  steps = ["드라이브 완성물 훑기", "로컬 재료 훑기", "항목별 그대로/다시 정하기"] },
+  { room = "planning",  worker = "planner",    action = "planning.decide",  dur = 6,  steps = ["강 수·길이 후보", "편성표"], gate = "편성 OK" },
+  { room = "writing",   worker = "writer",     action = "writing.compose",  dur = 10, steps = ["해설 다시 쓰기", "낭독 대본", "칠판 값↔대본 검사"], needs = ["write"] },
+  { room = "summary",   worker = "summarizer", action = "summary.make",     dur = 8,  steps = ["요약 슬라이드", "요약 영상"], needs = ["summary"], locks = ["gpu", "render"] },
+  { room = "announcer", worker = "announcer",  action = "announcer.tts",    dur = 12, steps = ["본사전 적용", "합성", "받아쓰기 확인", "틀린 문장만 다시"], needs = ["voice"], locks = ["gpu"] },
+  { room = "editing",   worker = "editor",     action = "editing.make",     dur = 10, steps = ["렌더", "잇기", "무음·검은 화면·정지 검사"], needs = ["edit", "voice"], locks = ["render"] },
+  { room = "books",     worker = "bookmaker",  action = "books.build",      dur = 6,  steps = ["문제집", "디지털북", "종이 교재 원본"], needs = ["book"] },
+  { room = "qa",        worker = "qa",         action = "qa.final",         dur = 8,  steps = ["라우드니스·길이", "볼 곳 목록 정리"], gate = "검수 OK" },
+  { room = "shipping",  worker = "shipper",    action = "shipping.drive",   dur = 6,  steps = ["드라이브 약속 자리 확인", "크기 대조"] },
+]
+
+[routes.practical]
+name = "실기형"
+note = "실기 원고 앱(실기, 10회) → 실기 스튜디오"
+stations = [
+  { room = "intake",    worker = "intake",     action = "intake.practical", dur = 6,  steps = ["책 폴더 받기", "회차 수 확인(10회)", "import-practical"] },
+  { room = "warehouse", worker = "keeper",     action = "warehouse.scan",   dur = 8,  steps = ["드라이브 완성물 훑기", "jobs 재료 훑기", "항목별 그대로/다시 정하기"] },
+  { room = "planning",  worker = "planner",    action = "planning.decide",  dur = 6,  steps = ["시장 조사 메모", "강 수·길이 편성"], gate = "편성 OK" },
+  { room = "record",    worker = "recorder",   action = "record.batch",     dur = 10, steps = ["녹화(화면 독차지)", "정답 대조"], needs = ["record"], locks = ["screen"], gate = "녹화 시작" },
+  { room = "writing",   worker = "writer",     action = "writing.compose",  dur = 10, steps = ["원고 집필", "칠판 대본", "칠판 값↔대본 검사"], needs = ["write"] },
+  { room = "summary",   worker = "summarizer", action = "summary.make",     dur = 8,  steps = ["요약 슬라이드", "요약 영상"], needs = ["summary"], locks = ["gpu", "render"] },
+  { room = "announcer", worker = "announcer",  action = "announcer.tts",    dur = 12, steps = ["본사전 적용", "합성", "받아쓰기 확인"], needs = ["voice"], locks = ["gpu"] },
+  { room = "editing",   worker = "editor",     action = "editing.make",     dur = 12, steps = ["렌더", "시연 끼우기", "잇기", "무음·정지 검사"], needs = ["edit", "voice"], locks = ["render"] },
+  { room = "books",     worker = "bookmaker",  action = "books.build",      dur = 6,  steps = ["문제집", "디지털북 패키지", "종이 교재 원본"], needs = ["book"] },
+  { room = "qa",        worker = "qa",         action = "qa.final",         dur = 8,  steps = ["라우드니스·길이", "볼 곳 목록"], gate = "검수 OK" },
+  { room = "shipping",  worker = "shipper",    action = "shipping.drive",   dur = 6,  steps = ["드라이브 약속 자리", "크기 대조"] },
+]
+
+[routes.sqld]
+name = "SQLD형"
+note = "필기·실기 구분 없음: 허브(실습 영상) + (해설북·문제) + 요약반 + 연구소(쇼츠·게임)"
+stations = [
+  { room = "intake",    worker = "intake",     action = "intake.book",      dur = 6,  steps = ["책 폴더 받기(책 폴더 sqld)", "과정 대장 한 줄"] },
+  { room = "warehouse", worker = "keeper",     action = "warehouse.scan",   dur = 10, steps = ["요약반 2편 확인", "실습 영상 20편 확인", "해설북 84 폴더 확인", "쇼츠·게임 재고"] },
+  { room = "planning",  worker = "planner",    action = "planning.decide",  dur = 6,  steps = ["다시 할 범위 정리", "편성표"], gate = "편성 OK" },
+  { room = "record",    worker = "recorder",   action = "record.hub",       dur = 8,  steps = ["DBeaver 실습 녹화"], needs = ["record"], locks = ["screen"], gate = "녹화 시작" },
+  { room = "writing",   worker = "writer",     action = "writing.compose",  dur = 8,  steps = ["낭독 대본 점검"], needs = ["write"] },
+  { room = "summary",   worker = "summarizer", action = "summary.make",     dur = 8,  steps = ["요약 슬라이드", "요약 영상"], needs = ["summary"], locks = ["gpu", "render"] },
+  { room = "announcer", worker = "announcer",  action = "announcer.tts",    dur = 14, steps = ["본사전 적용", "실습 20편 합성", "해설북 합성", "받아쓰기 확인", "틀린 문장만 다시"], needs = ["voice"], locks = ["gpu"] },
+  { room = "editing",   worker = "editor",     action = "editing.make",     dur = 10, steps = ["다시 잇기", "무음·검은 화면·정지 검사"], needs = ["edit", "voice"], locks = ["render"] },
+  { room = "books",     worker = "bookmaker",  action = "books.build",      dur = 6,  steps = ["문제집", "디지털북", "종이 교재 원본"], needs = ["book"] },
+  { room = "qa",        worker = "qa",         action = "qa.final",         dur = 8,  steps = ["라우드니스·길이", "볼 곳 목록"], gate = "검수 OK" },
+  { room = "shipping",  worker = "shipper",    action = "shipping.drive",   dur = 6,  steps = ["드라이브 약속 자리", "판매 사이트 stage 미리보기(--dry-run)"] },
+]
+
+[routes.summary]
+name = "요약반"
+note = "요약반 앱 → 완성 폴더 → 영상검수/NN_*"
+stations = [
+  { room = "intake",    worker = "intake",     action = "intake.book",      dur = 4,  steps = ["요약 원고 받기"] },
+  { room = "summary",   worker = "summarizer", action = "summary.make",     dur = 12, steps = ["목차", "그림", "덱", "음성", "모션 영상"], locks = ["gpu", "render"] },
+  { room = "qa",        worker = "qa",         action = "qa.final",         dur = 6,  steps = ["라우드니스", "볼 곳 목록"], gate = "검수 OK" },
+  { room = "shipping",  worker = "shipper",    action = "shipping.drive",   dur = 4,  steps = ["영상검수/NN_* 확인"] },
+]
+
+# dry-run 용 창고 재고 견본(조사 결과 바탕 — 실제 재고 조사는 P4 에서)
+[inventory_sample.sqld]
+items = [
+  { product = "요약반",        what = "요약 영상 2편(01·02) + 요약 슬라이드", where = "영상검수/01·02 · 판매 사이트 SQLD 01_요약반", decision = "그대로" },
+  { product = "강의 영상",     what = "DBeaver 실습 20편허브)",       where = "workspace/sqld/_모음",                  decision = "음성 다시", tags = ["voice", "edit"], why = "슈퍼토닉 목소리 → OmniVoice 통일" },
+  { product = "강의 영상",     what = "문제 풀이 영상(해설북 sqld 84)",       where = "해설북 검수/sqld-*",                    decision = "음성 다시", tags = ["voice", "edit"], why = "목소리 통일 · 하다 말다" },
+  { product = "문제집",        what = "회차 문제·해설",                       where = "책 폴더 sqld/07",            decision = "그대로" },
+  { product = "디지털북",      what = "해설북 패키지",                        where = "",                                decision = "그대로" },
+  { product = "종이 교재 원본", what = "확인 필요",                           where = "-",                                     decision = "확인", tags = ["book"] },
+  { product = "쇼츠(연구소)",  what = "318편, 업로드 0",                      where = "jobs/sqld",                      decision = "그대로" },
+  { product = "게임(연구소)",  what = "쿼리 별자리 20강",                     where = "workspace · 드라이브 사본",       decision = "그대로" },
+]

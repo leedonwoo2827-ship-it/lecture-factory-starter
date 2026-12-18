@@ -1,0 +1,151 @@
+{
+  "_note": "과정 대장 — 2026-12-16 조사 기준. 9종목을 SQLD 부터 하나씩 정돈한다. 정보처리기사 실기(ipgip)는 공장 범위 밖.",
+  "courses": [
+    {
+      "order": 1,
+      "id": "sqld",
+      "name": "SQLD",
+      "route": "sqld",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 1
+    },
+    {
+      "order": 2,
+      "id": "com2-27",
+      "name": "컴활 2급 필기",
+      "route": "written",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 2
+    },
+    {
+      "order": 3,
+      "id": "com2p-27",
+      "name": "컴활 2급 실기",
+      "route": "practical",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 6
+    },
+    {
+      "order": 4,
+      "id": "com1-27",
+      "name": "컴활 1급 필기",
+      "route": "written",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 3
+    },
+    {
+      "order": 5,
+      "id": "com1p-27",
+      "name": "컴활 1급 실기",
+      "route": "practical",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 7
+    },
+    {
+      "order": 6,
+      "id": "ipsan",
+      "name": "정보처리산업기사 필기",
+      "route": "written",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 4
+    },
+    {
+      "order": 7,
+      "id": "ipsanp",
+      "name": "정보처리산업기사 실기",
+      "route": "practical",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 8
+    },
+    {
+      "order": 8,
+      "id": "ipgi",
+      "name": "정보처리기사 필기",
+      "route": "written",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "edition": 2027,
+      "ok_order": 5
+    },
+    {
+      "order": 9,
+      "id": "ipgip",
+      "name": "정보처리기사 실기",
+      "route": "practical",
+      "gate": "책 폴더(예시)",
+      "drive": [],
+      "status": "예시",
+      "note": "",
+      "out_of_scope": true,
+      "edition": 2027,
+      "ok_order": 9
+    }
+  ],
+  "extras": [
+    {
+      "id": "summary",
+      "name": "요약반(기본상품)",
+      "line": "본공장",
+      "app": "→ 완성 폴더",
+      "stage": "정식",
+      "now": "예시",
+      "next": "예시"
+    },
+    {
+      "id": "shorts",
+      "name": "쇼츠",
+      "line": "연구소 › 마케팅실 › 쇼츠기획팀",
+      "app": "쇼츠공방4",
+      "stage": "알파",
+      "now": "예시",
+      "next": "예시"
+    },
+    {
+      "id": "game",
+      "name": "게임",
+      "line": "연구소 › 마케팅실 › 게임기획팀",
+      "app": "쿼리 별자리",
+      "stage": "알파",
+      "now": "예시",
+      "next": "예시"
+    }
+  ],
+  "archive": {
+    "editions": [
+      2026,
+      2025
+    ],
+    "note": "지난 연도판(2026 · 2025)은 NAS 심해 보관소 아래층에 보관 — 개정할 때 원본을 꺼내 다음 연도판을 만든다"
+  },
+  "ok_note": "예시 — 대표 OK 순서를 따로 적을 수 있음"
+}

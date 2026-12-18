@@ -1,0 +1,323 @@
+# 강의 공장 조직 — 구역 · 실 · 직원
+# 지도는 「가운데 마당 + 나선형 고리」: 실은 아래 [[room]] 순서대로 정문 왼쪽부터 시계 방향으로 앉는다.
+#   1층 13칸 · 2층 21칸 · 3층 29칸 … 층이 차면 바깥 층으로 감겨 나간다(좌표는 factory/layout.py 가 계산).
+#   새 실·팀은 맨 아래에 한 줄 더하면 「빈 실(공사 예정)」 자리에 들어간다.
+#   ring = N : 그 층부터 앉기(연구소를 2층에서 시작). kind = 실 안 집기 종류(디자이너 그림 이름).
+#   badge = PoC · 알파 · 베타 · 정식(GA) — 연구소 팀만.
+
+[layout]
+atlas = "sprites/lecture_factory_sprites_v2"   # web/ 아래. sprites.png + sprites.json
+preview_empty = 1                              # 다음에 붙을 자리 미리보기 수
+
+[[zone]]
+id = "main"
+name = "본공장"
+accent = "#f08a24"
+
+[[zone]]
+id = "shared"
+name = "공용"
+accent = "#3d7bE8"
+
+[[zone]]
+id = "lab"
+name = "연구소"
+accent = "#22a99a"
+
+# ---- 1층: 정문 왼쪽 안내 데스크 → 본공장 라인(시계 방향) → 정문 오른쪽 대표 창구 ----
+[[room]]
+id = "desk"
+name = "안내 데스크"
+label = "안내 데스크"
+zone = "shared"
+kind = "안내"
+note = "질문·의견 · 투입함(inbox)"
+
+[[room]]
+id = "intake"
+name = "접수실"
+label = "접수"
+zone = "main"
+kind = "접수"
+
+[[room]]
+id = "warehouse"
+name = "창고"
+label = "창고"
+zone = "shared"
+kind = "창고"
+note = "완성품 선반 — 재고 조사 · 마케팅 재료"
+
+[[room]]
+id = "planning"
+name = "기획실"
+label = "기획"
+zone = "main"
+kind = "기획"
+
+[[room]]
+id = "record"
+name = "녹화실"
+label = "녹화"
+zone = "main"
+kind = "녹화"
+note = "화면·키보드 독차지 — 들어가기 전 대표 결재"
+
+[[room]]
+id = "writing"
+name = "집필실"
+label = "집필"
+zone = "main"
+kind = "집필"
+
+[[room]]
+id = "summary"
+name = "요약실"
+label = "요약"
+zone = "main"
+kind = "요약"
+note = "요약반 — 요약 슬라이드 + 요약 영상"
+
+[[room]]
+id = "announcer"
+name = "아나운서실"
+label = "아나운서실"
+zone = "shared"
+kind = "아나운서실"
+note = "OmniVoice 목소리 + 발음 본사전 · 줄 = GPU 잠금"
+
+[[room]]
+id = "editing"
+name = "편집실"
+label = "편집"
+zone = "main"
+kind = "편집"
+
+[[room]]
+id = "books"
+name = "책방"
+label = "책방"
+zone = "main"
+kind = "책방"
+note = "문제집 · 디지털북 · 종이 교재 원본"
+
+[[room]]
+id = "qa"
+name = "QA실"
+label = "QA"
+zone = "main"
+kind = "QA"
+note = "볼 곳 목록 + 최종 검사"
+
+[[room]]
+id = "shipping"
+name = "출고실"
+label = "출고"
+zone = "main"
+kind = "출고"
+note = "드라이브 약속 자리 · 판매 사이트부르기"
+
+[[room]]
+id = "ceo"
+name = "대표 창구"
+label = "대표 창구"
+zone = "shared"
+kind = "창구"
+note = "사람 결재 — 앞에 줄"
+
+# ---- 2층: 연구소 › 마케팅실 (본공장 부라인은 GA 산물이 생기면 여기 뒤에 붙음) ----
+[[room]]
+id = "shorts"
+name = "쇼츠기획팀"
+label = "쇼츠기획팀"
+zone = "lab"
+kind = "연구팀"
+group = "연구소 · 마케팅실"
+ring = 2
+badge = "알파"
+scope = "SQLD"
+note = "318편 렌더 · 업로드 0 → 베타 전"
+
+[[room]]
+id = "game"
+name = "게임기획팀"
+label = "게임기획팀"
+zone = "lab"
+kind = "연구팀"
+group = "연구소 · 마케팅실"
+ring = 2
+badge = "알파"
+scope = "실기형(SQLD)"
+note = "쿼리 별자리 20강 완료"
+
+[[room]]
+id = "newteam"
+name = "새 팀"
+label = "새 팀"
+zone = "lab"
+kind = "공사팀"
+group = "연구소 · 마케팅실"
+ring = 2
+badge = "PoC"
+note = "인스타기획팀 등 — 설정 한 줄로 추가"
+
+# ---- 직원 ----
+# rank: manager(공장장) · lead(실장, 판단 — Opus) · worker(작업자, 스크립트)
+[[staff]]
+id = "manager"
+name = "공장장"
+rank = "manager"
+room = "ceo"
+model = "opus"
+hat = "#2b2f3a"
+hair = "#3a2a1e"
+shirt = "#ffffff"
+
+[[staff]]
+id = "intake"
+name = "접수"
+rank = "worker"
+room = "intake"
+hat = "#f08a24"
+hair = "#2a1e16"
+shirt = "#6f87a8"
+
+[[staff]]
+id = "keeper"
+name = "창고지기"
+rank = "worker"
+room = "warehouse"
+hat = "#3d7fd9"
+hair = "#5a3b22"
+shirt = "#8a6d4a"
+
+[[staff]]
+id = "planner"
+name = "기획"
+rank = "lead"
+room = "planning"
+model = "opus"
+hat = "#f08a24"
+hair = "#1c1410"
+shirt = "#4f6d5a"
+
+[[staff]]
+id = "recorder"
+name = "녹화"
+rank = "worker"
+room = "record"
+hat = "#f08a24"
+hair = "#6b4a2b"
+shirt = "#7a4f7a"
+
+[[staff]]
+id = "writer"
+name = "집필"
+rank = "lead"
+room = "writing"
+model = "opus"
+hat = "#f08a24"
+hair = "#2b2b2b"
+shirt = "#a0524d"
+
+[[staff]]
+id = "summarizer"
+name = "요약"
+rank = "worker"
+room = "summary"
+hat = "#f08a24"
+hair = "#4a3020"
+shirt = "#4d7fa0"
+
+[[staff]]
+id = "announcer"
+name = "아나운서"
+rank = "lead"
+room = "announcer"
+model = "opus"
+hat = "#3d7fd9"
+hair = "#1a1a1a"
+shirt = "#d2a04a"
+headset = true
+
+[[staff]]
+id = "phonetics"
+name = "발음 담당"
+rank = "lead"
+room = "announcer"
+model = "opus"
+hat = "#3d7fd9"
+hair = "#7a5230"
+shirt = "#5f8f6f"
+
+[[staff]]
+id = "editor"
+name = "편집"
+rank = "worker"
+room = "editing"
+hat = "#f08a24"
+hair = "#222222"
+shirt = "#5a5f8a"
+
+[[staff]]
+id = "bookmaker"
+name = "책방"
+rank = "worker"
+room = "books"
+hat = "#f08a24"
+hair = "#8a6a3a"
+shirt = "#8a4a5a"
+
+[[staff]]
+id = "qa"
+name = "QA"
+rank = "lead"
+room = "qa"
+model = "opus"
+hat = "#f08a24"
+hair = "#30241a"
+shirt = "#2f7a7a"
+
+[[staff]]
+id = "shipper"
+name = "출고"
+rank = "worker"
+room = "shipping"
+hat = "#f08a24"
+hair = "#4a4a4a"
+shirt = "#7a6a3a"
+
+[[staff]]
+id = "receptionist"
+name = "안내"
+rank = "worker"
+room = "desk"
+hat = "#3d7fd9"
+hair = "#5a2a1a"
+shirt = "#c06a8a"
+
+[[staff]]
+id = "shorts_planner"
+name = "쇼츠기획"
+rank = "lead"
+room = "shorts"
+model = "opus"
+hat = "#1fa596"
+hair = "#2a1a10"
+shirt = "#e0b040"
+
+[[staff]]
+id = "game_planner"
+name = "게임기획"
+rank = "lead"
+room = "game"
+model = "opus"
+hat = "#1fa596"
+hair = "#1a1a2a"
+shirt = "#6a5ab0"
+
+[resources]
+# 자원 잠금. disk_min_gb = 이 아래면 그 실에 들어가지 않음
+locks = ["screen", "gpu", "render"]
+disk_drive = "D:/"
+disk_min_gb = 20

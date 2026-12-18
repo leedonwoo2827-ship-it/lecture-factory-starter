@@ -1,0 +1,113 @@
+# 예시 설정 — cwd 는 자기 앱 폴더로 바꾸세요. real = false 이면 dry-run(실제로 부르지 않음).
+# 실별 명령 템플릿 — 「이미 있는 직원의 솜씨」를 그대로 부른다.
+# risk: 1 읽기 · 2 자기 작업 폴더/미리보기 · 3 그 실의 생산 명령 · 4 화면 독차지/드라이브 쓰기/대량 재합성 · 5 삭제·업로드·배포·커밋
+# real = false 이면 아직 실제로 부르지 않음(오늘은 전부 dry-run). {job} {book} {only} 는 감독이 채움.
+
+[actions."intake.book"]
+desc = "책 폴더 확인(읽기) · 과정 대장 한 줄"
+cmd = "internal:intake_scan {book}"
+risk = 1
+real = false
+
+[actions."intake.practical"]
+desc = "실기 책 폴더를 스튜디오 잡으로 가져오기"
+cwd = "C:/work/app1"
+cmd = "run.bat import-practical --job {job} --dir {book}"
+risk = 3
+real = false
+
+[actions."warehouse.scan"]
+desc = "재고 조사: 드라이브·로컬 완성물 훑고 항목별 그대로/다시 결정(읽기만)"
+cmd = "internal:warehouse_scan {job}"
+risk = 1
+real = false
+
+[actions."planning.decide"]
+desc = "강 수 후보 → 편성(사람 OK 뒤)"
+cwd = "C:/work/app1"
+cmd = "run.bat decide --job {job}"
+risk = 3
+real = false
+
+[actions."record.batch"]
+desc = "실기 문항 자동 녹화 — 화면·키보드 독차지"
+cwd = "C:/work/app1"
+cmd = "run.bat record --job {job}"
+risk = 4
+real = false
+
+[actions."record.hub"]
+desc = "SQLD 허브 DBeaver 실습 녹화 — 화면·키보드 독차지"
+cwd = "C:/work/app2"
+cmd = "python tools/rec/record_lesson.py {only}"
+risk = 4
+real = false
+
+[actions."writing.compose"]
+desc = "원고·칠판 대본 집필(Claude opus, 앱 설정)"
+cwd = "C:/work/app1"
+cmd = "run.bat compose --job {job} --only {only}"
+risk = 3
+real = false
+
+[actions."summary.make"]
+desc = "요약반: 원고 → 덱 → 음성 → 모션 영상"
+cwd = "C:/work/app3"
+cmd = ".venv-app/Scripts/python tools/run_stage.py {only} s12h"
+risk = 3
+real = false
+
+[actions."announcer.tts"]
+desc = "Qwen3-TTS W2 합성(본사전) → 받아쓰기 확인 → 틀린 문장만 재합성"
+cwd = "C:/work/app4"
+cmd = "qwenvoice-tts batch {only}"
+risk = 3
+real = false
+
+[actions."announcer.dict"]
+desc = "본사전 연결 상태 보기"
+cwd = "C:/work/app4"
+cmd = "qwenvoice-tts dict status"
+risk = 1
+real = false
+
+[actions."editing.make"]
+desc = "렌더 → 잇기(앱의 해시 건너뛰기로 바뀐 절만)"
+cwd = "C:/work/app1"
+cmd = "run.bat make --job {job} --only {only}"
+risk = 3
+real = false
+
+[actions."books.build"]
+desc = "문제집 · 디지털북 패키지 · 종이 교재 원본"
+cwd = "C:/work/app1"
+cmd = "run.bat pb-paper --job {job} && run.bat pb-link --job {job}"
+risk = 3
+real = false
+
+[actions."qa.final"]
+desc = "라우드니스·길이·무음·정지 검사(ffprobe/ffmpeg, 읽기)"
+cmd = "internal:qa_final {job}"
+risk = 1
+real = false
+
+[actions."shipping.drive"]
+desc = "드라이브 약속 자리 확인 + 판매 사이트 stage 미리보기"
+cwd = "C:/work/app5"
+cmd = "stage.bat {exam} {target} --dry-run"
+risk = 2
+real = false
+
+[actions."shipping.stage"]
+desc = "판매 사이트 칸으로 복사(드라이브 쓰기)"
+cwd = "C:/work/app5"
+cmd = "stage.bat {exam} {target}"
+risk = 4
+real = false
+
+[actions."shipping.deploy"]
+desc = "사이트 배포(FTP) — 사람이 말할 때만"
+cwd = "C:/work/app5"
+cmd = "deploy.bat"
+risk = 5
+real = false

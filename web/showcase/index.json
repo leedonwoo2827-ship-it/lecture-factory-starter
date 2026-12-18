@@ -1,0 +1,53 @@
+{
+ "title": "24/7 — 쉬지 않는 강의 공장",
+ "shots": [
+  {
+   "file": "01-spring-morning.png",
+   "title": "봄 · 아침 · 맑음",
+   "caption": "바깥 땅이 연두로, 꽃잎이 날립니다. 건물 안은 그대로 — 사람은 지상에서 일합니다.",
+   "live": "season=봄&hour=8&weather=맑음"
+  },
+  {
+   "file": "02-summer-rain.png",
+   "title": "여름 · 낮 · 비",
+   "caption": "날씨는 계절 확률로 3시간마다 저절로 바뀝니다. 비는 바깥에만 내립니다.",
+   "live": "season=여름&hour=13&weather=비"
+  },
+  {
+   "file": "03-autumn-dusk.png",
+   "title": "가을 · 저녁 노을",
+   "caption": "실제 시계를 따라 새벽 → 낮 → 노을 → 밤.",
+   "live": "season=가을&hour=17.6&weather=맑음"
+  },
+  {
+   "file": "04-winter-night-snow.png",
+   "title": "겨울 · 밤 · 눈",
+   "caption": "24/7 — 밤에도 실마다 불이 켜져 있고, 일하는 실은 더 밝습니다.",
+   "live": "season=겨울&hour=23&weather=눈"
+  },
+  {
+   "file": "05-winter-dawn.png",
+   "title": "겨울 · 새벽",
+   "caption": "가운데 유리 엘리베이터는 지하(완성물) → 심해(마감 재료)로 — 보관은 끝없이 아래로.",
+   "live": "season=겨울&hour=6&weather=흐림"
+  },
+  {
+   "file": "06-approval.png",
+   "title": "결재 대기",
+   "caption": "공장 신호등이 노랑으로. 직원은 대표 창구 앞에 줄을 서고, 대화 패널에 결재 카드가 뜹니다.",
+   "live": ""
+  },
+  {
+   "file": "07-lan-readonly.png",
+   "title": "사내망 보기 전용 (lan.bat)",
+   "caption": "같은 공장을 실시간으로 보기만 — 결재·입력 단추가 없습니다.",
+   "live": ""
+  },
+  {
+   "file": "08-zoom2x.png",
+   "title": "패널 접고 2배",
+   "caption": "휠로 확대, 끌어서 이동. 오른쪽 아래 전체 지도.",
+   "live": ""
+  }
+ ]
+}

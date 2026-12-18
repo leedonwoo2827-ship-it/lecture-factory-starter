@@ -1,0 +1,84 @@
+# 권한표: 위험도(1~5) × 직급 → auto(묻지 않음) · manager(공장장 결재) · ceo(대표 결재) · forbid(금지)
+# 명령은 && || ; | 줄바꿈으로 조각낸 뒤 조각마다 판정하고, 가장 높은 위험도를 쓴다.
+
+[matrix]
+#        1        2        3          4      5
+worker  = ["auto", "auto", "manager", "ceo", "ceo"]
+lead    = ["auto", "auto", "auto",    "ceo", "ceo"]
+manager = ["auto", "auto", "auto",    "ceo", "ceo"]
+
+# 위험도 규칙 — 위에서부터 처음 맞는 규칙(대소문자 무시, 정규식). 아무것도 안 맞으면 default.
+default = 3
+
+[[rule]]
+level = 5
+forbid = true
+label = "범위 밖 과정(예시: ipgip) — 읽지도 않음"
+pattern = '(jobs[\\/]ipgip|--job\s+ipgip\b)'
+
+[[rule]]
+level = 5
+forbid = true
+label = "관리자 권한 실행"
+pattern = '(\brunas\b|-verb\s+runas|\bsudo\b)'
+
+[[rule]]
+level = 5
+forbid = true
+label = "기존 레포 코드 수정(따로 말하기)"
+pattern = '^\s*(sed\s+-i|git\s+apply|git\s+checkout\s+--|git\s+reset\s+--hard)'
+
+[[rule]]
+level = 5
+label = "삭제·이동"
+pattern = '^\s*(rm|rmdir|del|erase|rd|mv|move|robocopy\s.*/(move|mir)|remove-item|move-item)\b'
+
+[[rule]]
+level = 5
+label = "커밋·푸시"
+pattern = '^\s*git\s+(commit|push|tag)\b'
+
+[[rule]]
+level = 5
+label = "배포·업로드(사람이 말할 때만)"
+pattern = '(deploy\.bat|\buploader\b|python\s+-m\s+uploader|relink\.bat\s+\S+\s+\S+\s+--(drive|youtube))'
+
+[[rule]]
+level = 4
+label = "드라이브 안에서 옮기기(intake)"
+pattern = 'intake\.bat\s+\S+\s+--run'
+
+[[rule]]
+level = 2
+label = "판매 사이트 stage 미리보기"
+pattern = 'stage\.bat\s.*--dry-run'
+
+[[rule]]
+level = 4
+label = "판매 사이트 칸으로 복사(드라이브 쓰기)"
+pattern = 'stage\.bat\b'
+
+[[rule]]
+level = 4
+label = "녹화 — 화면·키보드 독차지"
+pattern = '(run\.bat\s+record\b|record_lesson\.py|batch_practical\.py|record_(excel|access|code)\.py)'
+
+[[rule]]
+level = 2
+label = "미리보기(dry-run)"
+pattern = '--dry-run\b'
+
+[[rule]]
+level = 3
+label = "그 실의 생산 명령"
+pattern = '(run\.bat\s+(make|render|stitch|demos|compose|problems|pb-\w+|plan|decide|propose|import-practical|textbook|collect|fill|examples)\b|run_stage\.py|qwenvoice-tts\s+(synth|batch)|overnight)'
+
+[[rule]]
+level = 1
+label = "읽기"
+pattern = '^\s*(ls|dir|cat|type|head|tail|wc|du|df|find|grep|rg|ffprobe|nvidia-smi|get-childitem|get-content|qwenvoice-tts\s+dict\s+status|run\.bat\s+status|git\s+(status|log|diff|show))\b'
+
+[[rule]]
+level = 1
+label = "공장 내부 읽기 작업"
+pattern = '^\s*internal:'
